@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<!-- namespace 对应你的 Mapper 接口全限定名 -->
+<mapper namespace="com.vehicle.mapper.SysUserMapper">
+
+    <!-- 实体类对应的 resultMap -->
+    <resultMap id="SysUserMap" type="com.vehicle.domains.entity.SysUserEntity">
+        <id property="id"          column="id"          jdbcType="BIGINT"/>
+        <result property="username"  column="username"  jdbcType="VARCHAR"/>
+        <result property="password"  column="password"  jdbcType="VARCHAR"/>
+        <result property="phone"     column="phone"     jdbcType="VARCHAR"/>
+        <result property="createTime" column="create_time" jdbcType="TIMESTAMP"/>
+    </resultMap>
+
+    <!-- 1. 新增用户（返回自增主键） -->
+    <insert id="insert" parameterType="com.vehicle.domains.entity.SysUserEntity" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO sys_user (
+            username, password, phone
+        ) VALUES (
+                     #{username}, #{password}, #{phone}
+                 )
+    </insert>
+
+    <!-- 2. 根据主键删除 -->
+    <delete id="deleteById" parameterType="java.lang.Long">
+        DELETE FROM sys_user WHERE id = #{id}
+    </delete>
+
+    <!-- 3. 根据主键更新（动态更新非空字段） -->
+    <update id="updateById" parameterType="com.vehicle.domains.entity.SysUserEntity">
+        UPDATE sys_user
+        <set>
+            <if test="username != null and username != ''">username = #{username},</if>
+            <if test="password != null and password != ''">password = #{password},</if>
+            <if test="phone != null">phone = #{phone},</if>
+        </set>
+        WHERE id = #{id}
+    </update>
+
+    <!-- 4. 根据主键查询 -->
+    <select id="selectById" parameterType="java.lang.Long" resultMap="SysUserMap">
+        SELECT id, username, password, phone, create_time
+        FROM sys_user
+        WHERE id = #{id}
+    </select>
+
+    <!-- 5. 根据用户名查询（唯一） -->
+    <select id="selectByUsername" parameterType="java.lang.String" resultMap="SysUserMap">
+        SELECT id, username, password, phone, create_time
+        FROM sys_user
+        WHERE username = #{username}
+    </select>
+
+    <!-- 6. 根据手机号查询（唯一） -->
+    <select id="selectByPhone" parameterType="java.lang.String" resultMap="SysUserMap">
+        SELECT id, username, password, phone, create_time
+        FROM sys_user
+        WHERE phone = #{phone}
+    </select>
+
+    <!-- 7. 分页条件查询（常用） -->
+    <select id="selectPage" resultMap="SysUserMap">
+        SELECT id, username, password, phone, create_time
+        FROM sys_user
+        WHERE 1 = 1
+        <if test="username != null and username != ''">
+            AND username LIKE CONCAT('%', #{username}, '%')
+        </if>
+        <if test="phone != null and phone != ''">
+            AND phone = #{phone}
+        </if>
+        ORDER BY create_time DESC
+    </select>
+
+</mapper>

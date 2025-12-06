@@ -1,0 +1,21 @@
+server:
+  port: 8090
+spring:
+  application:
+    name:
+      vehicle-access
+  datasource:
+    hikari:
+      minimum-idle: 5
+      idle-timeout: 60000
+      maximum-pool-size: 10
+      auto-commit: true
+      pool-name: MyHikariCP
+      max-lifetime: 1800000
+      connection-timeout: 30000
+      connection-test-query: SELECT 1
+mybatis:
+  configuration:
+    map-underscore-to-camel-case: true
+  mapper-locations: classpath:mapper/*.xml
+  type-aliases-package: com.vehicle.domains.entity
