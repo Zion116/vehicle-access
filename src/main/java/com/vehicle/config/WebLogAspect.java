@@ -42,7 +42,7 @@ public class WebLogAspect {
             logArgs[i] = args[i];
         }
 
-        Object result = null;
+        Object result;
         try {
             // --- 打印请求日志 ---
             log.info("========================================== 开始 ==========================================");

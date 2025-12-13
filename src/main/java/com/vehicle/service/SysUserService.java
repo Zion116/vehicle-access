@@ -2,8 +2,7 @@ package com.vehicle.service;
 
 import com.vehicle.domains.bo.QueryUserBo;
 import com.vehicle.domains.entity.SysUserEntity;
-import com.vehicle.domains.vo.req.sysUser.GetUserPageReq;
-import com.vehicle.domains.vo.res.SysUserRes;
+
 
 import java.util.List;
 

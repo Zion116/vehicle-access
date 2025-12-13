@@ -4,7 +4,6 @@ import com.vehicle.biz.SysUserBiz;
 import com.vehicle.domains.vo.BasePage;
 import com.vehicle.domains.vo.Result;
 import com.vehicle.domains.vo.req.sysUser.AddUserReq;
-import com.vehicle.domains.vo.req.sysUser.GetUserPageReq;
 import com.vehicle.domains.vo.req.sysUser.UpdateUserReq;
 import com.vehicle.domains.vo.req.sysUser.UserListReq;
 import com.vehicle.domains.vo.res.SysUserRes;
