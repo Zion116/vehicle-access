@@ -1,18 +1,20 @@
 package com.vehicle.controller;
 
-
 import com.vehicle.biz.SysUserBiz;
+import com.vehicle.domains.vo.BasePage;
 import com.vehicle.domains.vo.Result;
-import com.vehicle.domains.vo.sysUser.AddUserReq;
+import com.vehicle.domains.vo.req.sysUser.AddUserReq;
+import com.vehicle.domains.vo.req.sysUser.GetUserPageReq;
+import com.vehicle.domains.vo.req.sysUser.UpdateUserReq;
+import com.vehicle.domains.vo.req.sysUser.UserListReq;
+import com.vehicle.domains.vo.res.SysUserRes;
 import com.vehicle.enums.StatusCode;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.annotation.Resource;
 import jakarta.validation.Valid;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping("/api/user")
@@ -21,10 +23,36 @@ import org.springframework.web.bind.annotation.RestController;
 public class SysUserController {
     @Resource
     private SysUserBiz sysUserBiz;
-    @RequestMapping("/add")
+    @PostMapping("/add")
     @Operation(description = "添加用户")
     public Result<Void> add(@RequestBody @Valid AddUserReq req){
         sysUserBiz.addUser(req);
         return new Result<>(StatusCode.SUCCESS);
+    }
+    @PostMapping("/delete")
+    @Operation(description = "删除用户")
+    public Result<Void> delete(@RequestParam Long id){
+        sysUserBiz.deleteUser(id);
+        return new Result<>(StatusCode.SUCCESS);
+    }
+
+    @PostMapping("/update")
+    @Operation(description = "更新用户")
+    public Result<Void> update(@RequestBody @Valid UpdateUserReq updateUserReq){
+        sysUserBiz.updateUser(updateUserReq);
+        return new Result<>(StatusCode.SUCCESS);
+    }
+
+    @GetMapping("/getById")
+    @Operation(description = "根据ID查找用户")
+    public Result<SysUserRes> get(@RequestParam Long id){
+        SysUserRes sysUserRes=sysUserBiz.getById(id);
+        return Result.success(sysUserRes);
+    }
+
+    @PostMapping("/list")
+    @Operation(description = "查找用户页面")
+    public Result<BasePage<SysUserRes>> getPage(@RequestBody @Valid UserListReq userListReq){
+        return Result.success(sysUserBiz.list(userListReq));
     }
 }

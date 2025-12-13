@@ -8,6 +8,7 @@ import lombok.EqualsAndHashCode;
 @EqualsAndHashCode(callSuper = true)
 @Data
 public class VehicleAccessException extends RuntimeException {
+    public static final VehicleAccessException DATA_NOT_EXIST = new VehicleAccessException(StatusCode.DATA_NOT_EXIST);
     private String defineCode;
     private String message;
     public static final VehicleAccessException DATA_EXIST=new VehicleAccessException(StatusCode.DATA_EXIST);

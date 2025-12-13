@@ -20,13 +20,13 @@ public class Result<T> {
     }
 
     /**
-     * 统一封装成功且为空的信息
+     * 统一封装成功且Data为空的信息
      */
     public static Result<Void> success(){
         return new Result<>(StatusCode.SUCCESS);
     }
     /**
-     * 统一封装成功且不为空的消息
+     * 统一封装成功且Data不为空的消息
      */
     public static <T>Result<T> success(T data){
         Result<T> Result = new Result<>(StatusCode.SUCCESS);
