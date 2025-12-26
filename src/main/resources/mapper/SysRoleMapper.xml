@@ -44,6 +44,18 @@
         SELECT id, role_code, role_name, status, create_time
         FROM sys_role
         <where>
+            <if test="ids!=null and ids.size>0">
+                and id in
+                <foreach collection="ids" item="item" separator="," open="(" close=")" index="index">
+                    #{item}
+                </foreach>
+            </if>
+            <if test="statusList!=null and statusList.size>0">
+                and `status` in
+                <foreach collection="statusList" item="item" separator="," open="(" close=")" index="index">
+                    #{item}
+                </foreach>
+            </if>
             <if test="roleCode != null and roleCode != ''">
                 AND role_code = #{roleCode}
             </if>

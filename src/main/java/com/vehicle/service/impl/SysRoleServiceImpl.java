@@ -17,8 +17,11 @@ public class SysRoleServiceImpl implements SysRoleService {
     private SysRoleMapper sysRoleMapper;
     @Override
     public void addRole(SysRoleEntity sysRoleEntity) {
+        if (null==sysRoleEntity.getStatus()){
+            sysRoleEntity.setStatus("ACTIVE");
+        }
         try {
-            sysRoleMapper.updateById(sysRoleEntity);
+            sysRoleMapper.insert(sysRoleEntity);
         } catch (DuplicateKeyException e) {
             throw VehicleAccessException.DATA_EXIST.newInstance("角色已存在");
         }
